@@ -13,11 +13,12 @@
       <a class="brand" href="index.html">AO<span>.</span><small> / PORTFOLIO</small></a>
       <button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
       <div class="links">
+        <a href="#abstract">Abstract</a>
         <a href="#explorer">Explorer</a>
         <a href="#comparison">30 vs 15 min</a>
         <a href="#equity">Equity</a>
-        <a href="#findings">Findings</a>
         <a href="#methodology">Methodology</a>
+        <a href="#conclusion">Conclusion</a>
         <a class="navcta" href="index.html#projects">← Back to portfolio</a>
       </div>
     </nav>
@@ -37,7 +38,7 @@
       </div>
       <div class="actions">
         <a class="btn" href="#explorer">Explore interactive map ↓</a>
-        <a class="btn secondary" href="#findings">Key findings &amp; summary</a>
+        <a class="btn secondary" href="#abstract">Read abstract</a>
       </div>
       <div class="thesis-meta">
         <div><strong>Author</strong><span>Atakan Oruc</span></div>
@@ -85,6 +86,24 @@
           <span class="kpi-label">Seniors (≥60) Healthcare Gap</span>
           <strong>7×</strong>
           <span class="kpi-sub">24.8 vs 3.5 services / 10k (bike − walk)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="abstract">
+      <p class="eyebrow">Abstract</p>
+      <div class="two">
+        <div>
+          <p>This thesis evaluates the integration of mobility points with public transport in Munich from multiple perspectives. With rapid urbanization and the need for sustainable transportation, mobility points are becoming important as strategic centers that bring different transport modes together. Munich's plan to reach 200 mobility points by 2026 offers a significant opportunity to assess the effectiveness and equity impacts of this infrastructure.</p>
+          <p>The research addresses three key questions: how much mobility points affect multimodal accessibility, which areas are most affected by these changes, and how different demographic groups experience these accessibility changes. Combining GTFS data, OpenStreetMap services, and Zensus 2022 demographics, the study evaluates both 30-minute public transport integration and 15-minute active mobility scenarios.</p>
+        </div>
+        <div class="education">
+          <strong>Key takeaway</strong>
+          <p>While mobility points substantially expand urban accessibility (+219.2% / +131.6% in 30-min PT integration; +592.1% / +375.2% in 15-min direct access), spatial and demographic disparities reach up to 17× for migrant communities, 10× for youth education, and 7× for senior healthcare — showing that equity-focused planning is essential.</p>
+          <strong>Keywords</strong>
+          <div class="tags" style="margin-top:8px">
+            <span>Mobility points</span><span>Intermodal integration</span><span>15-minute city</span><span>Transport equity</span><span>Active mobility</span><span>Munich</span>
+          </div>
         </div>
       </div>
     </section>
@@ -247,46 +266,8 @@
       </div>
     </section>
 
-    <section class="section" id="findings">
-      <p class="eyebrow">04 / Research Questions &amp; Conclusions</p>
-      <h2>Key findings &amp; policy recommendations</h2>
-      <div class="cards">
-        <article>
-          <span class="number">RQ 01 · MULTIMODAL IMPACT</span>
-          <h3>Major accessibility gains</h3>
-          <p>Integrating Mobility Points with public transport boosts 30-minute service reach by <strong>+219.2%</strong> with bicycles and <strong>+131.6%</strong> with e-scooters. Directly from Mobility Points within 15 minutes, access grows <strong>+592.1%</strong> (bicycle) and <strong>+375.2%</strong> (e-scooter) compared to walking.</p>
-        </article>
-        <article>
-          <span class="number">RQ 02 · SPATIAL DISTRIBUTION</span>
-          <h3>Center–periphery divide</h3>
-          <p>Central districts (Altstadt-Lehel, Maxvorstadt, Schwabing-West) consistently capture the largest absolute gains — e.g., Schwabing-West gains <strong>+6,457</strong> services in 30-min bicycle integration vs just <strong>+674</strong> in Aubing-Lochhausen-Langwied. Three peripheral districts had no MPs as of May 2025.</p>
-        </article>
-        <article>
-          <span class="number">RQ 03 · DEMOGRAPHIC EQUITY</span>
-          <h3>Risk of widening gaps</h3>
-          <p>Normalized per 10,000 residents, migrant populations face a <strong>17×</strong> disparity (629 vs 37), youth (≤19) see a <strong>10×</strong> gap in education, and seniors (≥60) experience a <strong>7×</strong> gap in healthcare access between leading central and lagging peripheral districts.</p>
-        </article>
-      </div>
-
-      <div class="method" style="margin-top:32px">
-        <div>
-          <h3>Recommendations for Munich's 2026 expansion</h3>
-          <ul class="policy-list">
-            <li><strong>Prioritize peripheral districts:</strong> Focus part of the planned 200 additional Mobility Points on Aubing-Lochhausen-Langwied, Thalkirchen-Obersendling-Forstenried-Fürstenried-Solln, and Pasing-Obermenzing — plus the three districts without MPs.</li>
-            <li><strong>Lead with bicycle infrastructure:</strong> Bicycles outperformed e-scooters across every scenario and category, making bike-oriented hubs the most effective backbone for 15-minute accessibility.</li>
-            <li><strong>Maintain multimodal diversity:</strong> Pair bicycles and e-scooters with carsharing, taxi access, cargo bikes, and e-charging to serve older and mobility-constrained residents.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Abstract</h3>
-          <p>Mobility points serve as strategic hubs connecting public transport and shared active modes. Assessing Munich's 102 existing locations confirms their technical effectiveness in expanding the 15-minute city and the reach of public transport networks — while underscoring that without equity-oriented site selection and balanced urban service distribution, infrastructure expansion can reinforce existing spatial and social inequalities.</p>
-          <p class="small" style="margin:0"><em>Full thesis PDF (94 pp.) available upon request.</em></p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="methodology">
-      <p class="eyebrow">05 / Methodology &amp; Data</p>
+      <p class="eyebrow">04 / Methodology &amp; Data</p>
       <h2>Analytical framework, sources &amp; limitations</h2>
       <div class="method">
         <div>
@@ -329,6 +310,44 @@
       </details>
       <div class="notice">
         Data provenance: All coordinates (102 Mobility Points), service-area polygons (918 isochrones), amenity accessibility counts, and district-level demographic metrics are exported directly from the verified thesis datasets (TUM, September 2025).
+      </div>
+    </section>
+
+    <section class="section" id="conclusion">
+      <p class="eyebrow">05 / Conclusion</p>
+      <h2>Key findings &amp; policy recommendations</h2>
+      <div class="cards">
+        <article>
+          <span class="number">RQ 01 · MULTIMODAL IMPACT</span>
+          <h3>Major accessibility gains</h3>
+          <p>Integrating Mobility Points with public transport boosts 30-minute service reach by <strong>+219.2%</strong> with bicycles and <strong>+131.6%</strong> with e-scooters. Directly from Mobility Points within 15 minutes, access grows <strong>+592.1%</strong> (bicycle) and <strong>+375.2%</strong> (e-scooter) compared to walking.</p>
+        </article>
+        <article>
+          <span class="number">RQ 02 · SPATIAL DISTRIBUTION</span>
+          <h3>Center–periphery divide</h3>
+          <p>Central districts (Altstadt-Lehel, Maxvorstadt, Schwabing-West) consistently capture the largest absolute gains — e.g., Schwabing-West gains <strong>+6,457</strong> services in 30-min bicycle integration vs just <strong>+674</strong> in Aubing-Lochhausen-Langwied. Three peripheral districts had no MPs as of May 2025.</p>
+        </article>
+        <article>
+          <span class="number">RQ 03 · DEMOGRAPHIC EQUITY</span>
+          <h3>Risk of widening gaps</h3>
+          <p>Normalized per 10,000 residents, migrant populations face a <strong>17×</strong> disparity (629 vs 37), youth (≤19) see a <strong>10×</strong> gap in education, and seniors (≥60) experience a <strong>7×</strong> gap in healthcare access between leading central and lagging peripheral districts.</p>
+        </article>
+      </div>
+
+      <div class="method" style="margin-top:32px">
+        <div>
+          <h3>Recommendations for Munich's 2026 expansion</h3>
+          <ul class="policy-list">
+            <li><strong>Prioritize peripheral districts:</strong> Focus part of the planned 200 additional Mobility Points on Aubing-Lochhausen-Langwied, Thalkirchen-Obersendling-Forstenried-Fürstenried-Solln, and Pasing-Obermenzing — plus the three districts without MPs.</li>
+            <li><strong>Lead with bicycle infrastructure:</strong> Bicycles outperformed e-scooters across every scenario and category, making bike-oriented hubs the most effective backbone for 15-minute accessibility.</li>
+            <li><strong>Maintain multimodal diversity:</strong> Pair bicycles and e-scooters with carsharing, taxi access, cargo bikes, and e-charging to serve older and mobility-constrained residents.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Final assessment</h3>
+          <p>This thesis shows that while Mobility Points are technically effective tools for intermodal integration, they can deepen existing social and spatial inequalities without equity-oriented site selection and balanced urban service distribution. Realizing Munich's sustainable mobility goals requires balancing technical efficiency with spatial justice.</p>
+          <p class="small" style="margin:0"><em>Full thesis PDF (94 pp.) available upon request.</em></p>
+        </div>
       </div>
     </section>
   </main>
