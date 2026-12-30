@@ -335,13 +335,30 @@ function renderScenario() {
     : '15-minute direct active mobility scenario starting directly from all 102 Mobility Points (walking 5 km/h, e-scooter 12 km/h, bicycle 15 km/h). Counts match thesis Tables 11–19.';
 }
 
-// Equity choropleth color ramp (pale teal -> deep navy)
-const RAMP = ['#e7f2f2', '#b9dedd', '#7cbfbf', '#3b989a', '#147b7a', '#142e45'];
-function getRampColor(val, min, max) {
+// Exact thesis map color ramps extracted from Figures 58–83 (Görseller/Results/demography/)
+const EQUITY_RAMPS = {
+  migrant_total: ['#fee5d9', '#fabea2', '#fa7252', '#d22222', '#66020e'],
+  tot_retail: ['#fde0e2', '#f6bec2', '#f28a8e', '#ea5252', '#e21a1e'],
+  tot_food_beverage_services: ['#fefeea', '#fedeaa', '#febe76', '#fe9e3a', '#fe7e02'],
+  tot_financial_services: ['#eaf4e2', '#cae2be', '#a2be8e', '#76a25e', '#4b812d'],
+  tot_healthcare_facilities: ['#daeaf6', '#aedef2', '#82d2ea', '#5acae6', '#1e9ec4'],
+  age_health_60plus: ['#daeaf6', '#aedef2', '#82d2ea', '#5acae6', '#1e9ec4'],
+  tot_educational_facilities: ['#dce6f2', '#c6d6e6', '#92b6da', '#5a9ac6', '#1e7ab6'],
+  age_edu_under19: ['#dce6f2', '#c6d6e6', '#92b6da', '#5a9ac6', '#1e7ab6'],
+  tot_postal_services: ['#fefeea', '#f6f2ae', '#eee676', '#e6da3a', '#dece02'],
+  tot_essential_mobility_infrastructure: ['#f2dff2', '#e6bee6', '#ca82d6', '#b24ec6', '#9612b6'],
+  tot_entertainment_culture: ['#fde4fd', '#facefa', '#ee9eea', '#e66ee2', '#de3ad6'],
+  age_leisure_under19: ['#fde4fd', '#facefa', '#ee9eea', '#e66ee2', '#de3ad6'],
+  age_leisure_20_59: ['#fde4fd', '#facefa', '#ee9eea', '#e66ee2', '#de3ad6'],
+  tot_total: ['#e7f2f2', '#b9dedd', '#7cbfbf', '#147b7a', '#142e45']
+};
+const DEFAULT_RAMP = EQUITY_RAMPS.tot_total;
+
+function getRampColor(val, min, max, ramp) {
   if (val == null) return '#e9edf0';
-  if (max === min) return RAMP[3];
+  if (max === min) return ramp[Math.floor(ramp.length / 2)];
   const t = Math.max(0, Math.min(1, (val - min) / (max - min)));
-  return RAMP[Math.min(RAMP.length - 1, Math.floor(t * RAMP.length))];
+  return ramp[Math.min(ramp.length - 1, Math.floor(t * ramp.length))];
 }
 
 function getEquityValues(indicator, mode) {
@@ -365,6 +382,7 @@ function renderEquity() {
   if (!thesisSummary || !$('eq-indicator')) return;
   const indicator = $('eq-indicator').value;
   const mode = $('eq-mode').value;
+  const ramp = EQUITY_RAMPS[indicator] || DEFAULT_RAMP;
   const vals = getEquityValues(indicator, mode);
   const entries = Object.entries(vals).sort((a, b) => b[1] - a[1]);
   const maxVal = entries[0]?.[1] ?? 0;
@@ -393,7 +411,7 @@ function renderEquity() {
   const rankEl = $('eq-rank');
   rankEl.innerHTML = entries.map(([d, v], idx) => {
     const mpCount = thesisSummary.mp_count_by_district[d] || 0;
-    const col = getRampColor(v, minVal, maxVal);
+    const col = getRampColor(v, minVal, maxVal, ramp);
     const active = eqSelectedDistrict === d ? 'active' : '';
     return `<div class="rank-row ${active}" data-district="${esc(d)}" title="${esc(d)}: ${mpCount} Mobility Points">
       <span class="rank-num">${idx + 1}</span>
@@ -419,10 +437,10 @@ function renderEquity() {
         const v = Object.prototype.hasOwnProperty.call(vals, d) ? vals[d] : null;
         const isSel = eqSelectedDistrict === d;
         return {
-          color: isSel ? '#c26d1f' : '#ffffff',
+          color: isSel ? '#142e45' : '#ffffff',
           weight: isSel ? 3 : 1.2,
-          fillColor: getRampColor(v, minVal, maxVal),
-          fillOpacity: v == null ? 0.55 : 0.78
+          fillColor: getRampColor(v, minVal, maxVal, ramp),
+          fillOpacity: v == null ? 0.55 : 0.84
         };
       },
       onEachFeature: (f, l) => {
@@ -446,7 +464,7 @@ function renderEquity() {
   if ($('eq-legend')) {
     $('eq-legend').innerHTML = `
       <span>Low (${fmt(minVal, decimals)})</span>
-      <span class="legend-scale">${RAMP.map(c => `<span style="flex:1;background:${c}"></span>`).join('')}</span>
+      <span class="legend-scale">${ramp.map(c => `<span style="flex:1;background:${c}"></span>`).join('')}</span>
       <span>High (${fmt(maxVal, decimals)})</span>
       <span style="margin-left:auto"><span class="legend-swatch" style="background:#e9edf0"></span>No MP (3 districts)</span>`;
   }
