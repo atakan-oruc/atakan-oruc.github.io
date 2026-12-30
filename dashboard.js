@@ -3,9 +3,9 @@
 const $ = id => document.getElementById(id);
 const MUNICH_CENTER = [48.1374, 11.5755];
 const MODE_COLORS = {
-  walking: '#147b7a',
-  'e-scooter': '#c26d1f',
-  bicycle: '#142e45'
+  walking: '#6d28d9',
+  'e-scooter': '#c92a2a',
+  bicycle: '#0065bd'
 };
 const MODE_LABELS = {
   walking: 'Walking',
@@ -151,10 +151,10 @@ function render(fitToSelection = false) {
     const geoPolys = L.geoJSON(visiblePolys, {
       style: {
         color,
-        weight: s.point !== 'all' ? 2.5 : 1.2,
-        opacity: s.point !== 'all' ? 0.9 : 0.55,
+        weight: s.point !== 'all' ? 2.5 : 1.3,
+        opacity: s.point !== 'all' ? 0.95 : 0.72,
         fillColor: color,
-        fillOpacity: s.point !== 'all' ? 0.22 : 0.08
+        fillOpacity: s.point !== 'all' ? 0.24 : 0.13
       }
     }).addTo(polyLayer);
 
@@ -165,7 +165,7 @@ function render(fitToSelection = false) {
           radius: isSel ? 6 : 3.5,
           color: '#fff',
           weight: isSel ? 1.5 : 1,
-          fillColor: isSel ? '#c26d1f' : '#142e45',
+          fillColor: isSel ? '#c92a2a' : '#1b2a3a',
           fillOpacity: 1
         });
       },
