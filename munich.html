@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Munich Mobility Points | Master's Thesis Research</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="index.html">AO<span>.</span><small> / PORTFOLIO</small></a>
+      <button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <div class="links">
+        <a href="#explorer">Explorer</a>
+        <a href="#comparison">30 vs 15 min</a>
+        <a href="#equity">Equity</a>
+        <a href="#findings">Findings</a>
+        <a href="#methodology">Methodology</a>
+        <a class="navcta" href="index.html#projects">← Back to portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="project-head">
+      <p class="eyebrow"><i></i> Master's Thesis · Technical University of Munich · September 2025</p>
+      <h1>Evaluating the Intermodal Integration of Mobility Points and Public Transport in Munich</h1>
+      <p class="lead">An empirical spatial and demographic assessment of Munich's 102 Mobility Points (as of May 2025) combining GTFS transit schedules, OpenStreetMap service networks, and Zensus 2022 population data.</p>
+      <div class="tags">
+        <span>102 Mobility Points</span>
+        <span>22 / 25 Districts Covered</span>
+        <span>r5r &amp; QGIS</span>
+        <span>GTFS + OSM + Zensus 2022</span>
+        <span>15-Minute City &amp; Equity</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#explorer">Explore interactive map ↓</a>
+        <a class="btn secondary" href="#findings">Key findings &amp; summary</a>
+      </div>
+      <div class="thesis-meta">
+        <div><strong>Author</strong><span>Atakan Oruc</span></div>
+        <div><strong>Study Program</strong><span>M.Sc. Transportation Systems</span></div>
+        <div><strong>Supervisors</strong><span>M.Sc. Aaron James Nichols<br>Dr.-Ing. Benjamin Büttner</span></div>
+        <div><strong>Department</strong><span>Chair of Urban Structure &amp; Transport Planning, TUM</span></div>
+      </div>
+    </section>
+
+    <section aria-label="Headline thesis results">
+      <div class="kpi-grid">
+        <div class="kpi-card accent">
+          <span class="kpi-label">30-min PT + Bicycle</span>
+          <strong>+219.2%</strong>
+          <span class="kpi-sub">24,600 → 78,531 total services</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">30-min PT + E-Scooter</span>
+          <strong>+131.6%</strong>
+          <span class="kpi-sub">24,600 → 56,969 total services</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">15-min Direct Bicycle</span>
+          <strong>+592.1%</strong>
+          <span class="kpi-sub">61,714 → 427,104 vs walking</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">15-min Direct E-Scooter</span>
+          <strong>+375.2%</strong>
+          <span class="kpi-sub">61,714 → 293,249 vs walking</span>
+        </div>
+      </div>
+      <div class="kpi-grid compact">
+        <div class="kpi-card warn">
+          <span class="kpi-label">Migrant Population Gap</span>
+          <strong>17×</strong>
+          <span class="kpi-sub">629 vs 37 services / 10k (bike − walk)</span>
+        </div>
+        <div class="kpi-card warn">
+          <span class="kpi-label">Youth (≤19) Education Gap</span>
+          <strong>10×</strong>
+          <span class="kpi-sub">24.5 vs 2.2 services / 10k (bike − walk)</span>
+        </div>
+        <div class="kpi-card warn">
+          <span class="kpi-label">Seniors (≥60) Healthcare Gap</span>
+          <strong>7×</strong>
+          <span class="kpi-sub">24.8 vs 3.5 services / 10k (bike − walk)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explorer">
+      <p class="eyebrow">01 / Interactive Spatial Explorer</p>
+      <h2>Explore all 102 Mobility Points &amp; isochrones</h2>
+      <p class="muted">Filter by transport mode, travel-time threshold (5, 10, or 15 minutes), amenity category, district, or an individual Mobility Point. Click any point on the map for location and shared-mobility details.</p>
+
+      <div class="dashboard" aria-label="Interactive accessibility dashboard">
+        <div class="dash-top">
+          <div>
+            <h2>Munich accessibility explorer</h2>
+            <p class="dash-sub">Network service areas &amp; direct amenity access counts from thesis r5r / QGIS outputs</p>
+          </div>
+          <span id="status" class="status" role="status">Loading thesis data…</span>
+        </div>
+        <div class="dash-grid">
+          <aside class="filters">
+            <div>
+              <label for="mode">Transportation mode</label>
+              <select id="mode">
+                <option value="walking">Walking (5 km/h)</option>
+                <option value="bicycle">Bicycle (15 km/h)</option>
+                <option value="e-scooter">E-Scooter (12 km/h)</option>
+              </select>
+            </div>
+            <div>
+              <label for="time">Travel time</label>
+              <select id="time">
+                <option value="5">5 minutes</option>
+                <option value="10">10 minutes</option>
+                <option value="15" selected>15 minutes</option>
+              </select>
+            </div>
+            <div>
+              <label for="category">Amenity category</label>
+              <select id="category">
+                <option value="all">All categories</option>
+                <option value="retail">Retail</option>
+                <option value="food_beverage_services">Food &amp; beverage</option>
+                <option value="essential_mobility_infrastructure">Mobility infrastructure</option>
+                <option value="healthcare_facilities">Healthcare</option>
+                <option value="educational_facilities">Education</option>
+                <option value="postal_services">Postal services</option>
+                <option value="financial_services">Financial services</option>
+                <option value="entertainment_culture">Leisure &amp; culture</option>
+              </select>
+            </div>
+            <div>
+              <label for="district-filter">District</label>
+              <select id="district-filter">
+                <option value="all">All 22 districts</option>
+              </select>
+            </div>
+            <div>
+              <label for="point">Mobility Point</label>
+              <select id="point">
+                <option value="all">All Mobility Points</option>
+              </select>
+            </div>
+            <button class="btn secondary" id="reset">Reset filters</button>
+            <div class="mode-legend">
+              <span><i class="mode-dot" style="background:#147b7a"></i>Walk</span>
+              <span><i class="mode-dot" style="background:#142e45"></i>Bicycle</span>
+              <span><i class="mode-dot" style="background:#c26d1f"></i>E-Scooter</span>
+            </div>
+          </aside>
+          <div class="map-panel">
+            <div id="map" aria-label="Interactive map of Munich Mobility Points"></div>
+            <div class="map-note" id="map-note" aria-live="polite">Loading Mobility Points and accessibility polygons…</div>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>Accessibility by mode</h3>
+            <p class="muted" id="mode-chart-sub">Selected time, amenity and Mobility Point</p>
+            <div id="mode-chart" class="empty-chart">Loading comparison data…</div>
+          </article>
+          <article class="chart-card">
+            <h3>Accessibility by travel time</h3>
+            <p class="muted" id="time-chart-sub">Selected mode, amenity and Mobility Point</p>
+            <div id="time-chart" class="empty-chart">Loading comparison data…</div>
+          </article>
+        </div>
+        <details class="upload">
+          <summary>Local dataset preview · developer controls</summary>
+          <p class="muted">When opened directly over <code>file://</code>, select files from <code>data/</code> to preview in this browser session (or run a local HTTP server to auto-load).</p>
+          <label>Mobility Points GeoJSON<input type="file" id="points-file" accept=".geojson,.json"></label>
+          <label>Accessibility polygons GeoJSON<input type="file" id="polygons-file" accept=".geojson,.json"></label>
+          <label>Comparison CSV<input type="file" id="csv-file" accept=".csv"></label>
+          <button class="btn secondary" id="clear-data">Clear loaded data</button>
+          <p id="upload-message" class="muted" aria-live="polite"></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="comparison">
+      <p class="eyebrow">02 / Scenario Results</p>
+      <div class="controls-bar">
+        <div>
+          <h2>Public transport vs direct active mobility</h2>
+          <p class="muted" style="margin:0">Compare total service access across all eight urban service categories.</p>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="Analysis scenario">
+          <button class="seg-tab active" data-scenario="m30" type="button">30-min PT Integration</button>
+          <button class="seg-tab" data-scenario="m15" type="button">15-min Direct Access</button>
+        </div>
+      </div>
+
+      <div id="scenario-kpis" class="kpi-grid compact"></div>
+      <div id="category-chart" class="cat-chart">
+        <div class="empty-chart">Loading scenario results…</div>
+      </div>
+      <p class="notice" id="scenario-note"></p>
+    </section>
+
+    <section class="section" id="equity">
+      <p class="eyebrow">03 / Spatial &amp; Demographic Equity</p>
+      <h2>Who benefits most across Munich's districts?</h2>
+      <p class="muted">Accessibility improvements are normalized per 10,000 residents within each target population group (Zensus 2022) to compare district-level gains fairly.</p>
+
+      <div class="dashboard">
+        <div class="equity-controls">
+          <div>
+            <label for="eq-indicator">Population group &amp; service category (gain per 10,000)</label>
+            <select id="eq-indicator">
+              <option value="migrant_total" selected>Migrant population — Total services (17× gap)</option>
+              <option value="age_edu_under19">Youth (≤19) — Educational services (10× gap)</option>
+              <option value="age_leisure_under19">Youth (≤19) — Leisure &amp; culture</option>
+              <option value="age_leisure_20_59">Working age (20–59) — Leisure &amp; culture</option>
+              <option value="age_health_60plus">Seniors (≥60) — Healthcare services (7× gap)</option>
+              <option value="tot_total">Total population — All services</option>
+              <option value="tot_retail">Total population — Retail services (14× gap)</option>
+              <option value="tot_food_beverage_services">Total population — Food &amp; beverage (12× gap)</option>
+              <option value="tot_financial_services">Total population — Financial services (10× gap)</option>
+              <option value="tot_healthcare_facilities">Total population — Healthcare services (7× gap)</option>
+              <option value="tot_educational_facilities">Total population — Educational services (10× gap)</option>
+              <option value="tot_postal_services">Total population — Postal services (6× gap)</option>
+              <option value="tot_essential_mobility_infrastructure">Total population — Mobility infrastructure (6× gap)</option>
+              <option value="tot_entertainment_culture">Total population — Leisure &amp; culture</option>
+            </select>
+          </div>
+          <div>
+            <label for="eq-mode">Active mode comparison</label>
+            <select id="eq-mode">
+              <option value="bicycle" selected>Bicycle − Walk gain</option>
+              <option value="e-scooter">E-Scooter − Walk gain</option>
+            </select>
+          </div>
+        </div>
+        <div id="eq-summary" class="equity-summary"></div>
+        <div class="equity-grid">
+          <div class="equity-map-wrap">
+            <div id="equity-map" aria-label="Choropleth map of Munich district equity gains"></div>
+            <div id="eq-legend" class="choropleth-legend"></div>
+          </div>
+          <div id="eq-rank" class="rank-wrap" aria-label="District ranking"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="findings">
+      <p class="eyebrow">04 / Research Questions &amp; Conclusions</p>
+      <h2>Key findings &amp; policy recommendations</h2>
+      <div class="cards">
+        <article>
+          <span class="number">RQ 01 · MULTIMODAL IMPACT</span>
+          <h3>Major accessibility gains</h3>
+          <p>Integrating Mobility Points with public transport boosts 30-minute service reach by <strong>+219.2%</strong> with bicycles and <strong>+131.6%</strong> with e-scooters. Directly from Mobility Points within 15 minutes, access grows <strong>+592.1%</strong> (bicycle) and <strong>+375.2%</strong> (e-scooter) compared to walking.</p>
+        </article>
+        <article>
+          <span class="number">RQ 02 · SPATIAL DISTRIBUTION</span>
+          <h3>Center–periphery divide</h3>
+          <p>Central districts (Altstadt-Lehel, Maxvorstadt, Schwabing-West) consistently capture the largest absolute gains — e.g., Schwabing-West gains <strong>+6,457</strong> services in 30-min bicycle integration vs just <strong>+674</strong> in Aubing-Lochhausen-Langwied. Three peripheral districts had no MPs as of May 2025.</p>
+        </article>
+        <article>
+          <span class="number">RQ 03 · DEMOGRAPHIC EQUITY</span>
+          <h3>Risk of widening gaps</h3>
+          <p>Normalized per 10,000 residents, migrant populations face a <strong>17×</strong> disparity (629 vs 37), youth (≤19) see a <strong>10×</strong> gap in education, and seniors (≥60) experience a <strong>7×</strong> gap in healthcare access between leading central and lagging peripheral districts.</p>
+        </article>
+      </div>
+
+      <div class="method" style="margin-top:32px">
+        <div>
+          <h3>Recommendations for Munich's 2026 expansion</h3>
+          <ul class="policy-list">
+            <li><strong>Prioritize peripheral districts:</strong> Focus part of the planned 200 additional Mobility Points on Aubing-Lochhausen-Langwied, Thalkirchen-Obersendling-Forstenried-Fürstenried-Solln, and Pasing-Obermenzing — plus the three districts without MPs.</li>
+            <li><strong>Lead with bicycle infrastructure:</strong> Bicycles outperformed e-scooters across every scenario and category, making bike-oriented hubs the most effective backbone for 15-minute accessibility.</li>
+            <li><strong>Maintain multimodal diversity:</strong> Pair bicycles and e-scooters with carsharing, taxi access, cargo bikes, and e-charging to serve older and mobility-constrained residents.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Abstract</h3>
+          <p>Mobility points serve as strategic hubs connecting public transport and shared active modes. Assessing Munich's 102 existing locations confirms their technical effectiveness in expanding the 15-minute city and the reach of public transport networks — while underscoring that without equity-oriented site selection and balanced urban service distribution, infrastructure expansion can reinforce existing spatial and social inequalities.</p>
+          <p class="small" style="margin:0"><em>Full thesis PDF (94 pp.) available upon request.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="methodology">
+      <p class="eyebrow">05 / Methodology &amp; Data</p>
+      <h2>Analytical framework, sources &amp; limitations</h2>
+      <div class="method">
+        <div>
+          <h3>Workflow &amp; tools</h3>
+          <ul>
+            <li><strong>Travel-time modeling:</strong> R / RStudio using <code>r5r</code>, <code>sf</code>, <code>terra</code>, <code>dplyr</code>, and <code>ggplot2</code>; spatial processing and thematic mapping in QGIS; aggregation in Excel.</li>
+            <li><strong>30-minute PT integration:</strong> All PT stops → intermediate node (centroid of PT stops within 400 m for <em>before</em>; Mobility Point for <em>after</em>) → remaining time (median per node to avoid extreme skew) → last-mile active mode.</li>
+            <li><strong>15-minute active mobility:</strong> Direct OD travel-time analysis from all 102 MPs plus network service areas (1,200 m walk / 3,000 m scooter / 3,750 m bicycle, incl. 50 m buffer).</li>
+            <li><strong>Standardized speeds:</strong> Walking <strong>5 km/h</strong>, E-Scooter <strong>12 km/h</strong>, Bicycle <strong>15 km/h</strong>.</li>
+            <li><strong>Demographic catchments:</strong> 500 m around U-Bahn/tram/bus stops and 800 m around S-Bahn stops (dissolved per MP to avoid double counting).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data sources &amp; limitations</h3>
+          <ul>
+            <li><strong>Public transport:</strong> GTFS Germany (S-Bahn, U-Bahn, tram, bus merged in R).</li>
+            <li><strong>Mobility Points:</strong> City of Munich Open Data Platform (retrieved May 2025; 102 locations).</li>
+            <li><strong>Street network &amp; POIs:</strong> OpenStreetMap (Oberbayern extract; 8 service categories).</li>
+            <li><strong>Demographics:</strong> Destatis Zensus 2022 (total population, ≤19, 20–59, ≥60, migrant population).</li>
+            <li><strong>Key limitations:</strong> Measures service quantity rather than quality/capacity; uniform speeds omit traffic or weather variation; older adults (≥60) have lower real-world micromobility uptake; central service clustering amplifies spatial gaps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="sub-details">
+        <summary>Table 1 — Service category definitions &amp; OpenStreetMap amenity tags</summary>
+        <table class="tag-table">
+          <thead><tr><th>Category</th><th>OSM Amenity Tags</th></tr></thead>
+          <tbody>
+            <tr><td>Retail</td><td>retail, marketplace, marketplace_weekly, vending_machine, tailor, photo_booth, bookcase, public_bookcase, recycling, give_box</td></tr>
+            <tr><td>Food &amp; Beverage</td><td>cafe, canteen, restaurant, bar, pub, fast_food, food_court, ice_cream, biergarten, bbq</td></tr>
+            <tr><td>Financial Services</td><td>bank, atm, money_transfer, bureau_de_change, payment_terminal</td></tr>
+            <tr><td>Healthcare</td><td>hospital, clinic, dentist, doctors, pharmacy, health, nursing_home, veterinary</td></tr>
+            <tr><td>Education</td><td>school, university, college, kindergarten, prep_school, language_school, music_school, art_school, training, driving_school, childcare, student_accommodation, extra_tuition</td></tr>
+            <tr><td>Postal Services</td><td>post_office, post_box, parcel_locker, letter_box</td></tr>
+            <tr><td>Mobility Infrastructure</td><td>bus_station, parking, parking_space, parking_entrance, parking_exit, bicycle_parking, bicycle_rental, bicycle_repair_station, scooter_rental, e_scooter_parking, scooter_parking, car_rental, car_sharing, cargobike_rental, charging_station</td></tr>
+            <tr><td>Leisure &amp; Culture</td><td>theatre, cinema, arts_centre, music_venue, events_venue, planetarium, dancing_school, club, studio</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="notice">
+        Data provenance: All coordinates (102 Mobility Points), service-area polygons (918 isochrones), amenity accessibility counts, and district-level demographic metrics are exported directly from the verified thesis datasets (TUM, September 2025).
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Atakan Oruc · Research portfolio</span>
+    <span>Munich Mobility Points · M.Sc. Thesis (TUM, 2025)</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="main.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

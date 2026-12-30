@@ -1,232 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Atakan Oruc - Urban Mobility, Transportation Systems and Geospatial Data Analytics.">
-
-    <title>Atakan Oruc | Urban Mobility & Geospatial Analytics</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atakan Oruc — Urban Mobility &amp; Geospatial Data Analytics</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="index.html">AO<span>.</span><small> / PORTFOLIO</small></a>
+      <button class="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="navcta" href="munich.html">Explore research ↗</a>
+      </div>
+    </nav>
+  </header>
 
-    <!-- Navigation -->
-    <header>
-        <div class="container navbar">
-            <a href="index.html" class="logo">Atakan Oruc</a>
-
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#research">Research</a>
-                <a href="#interests">Expertise</a>
-                <a href="#contact">Contact</a>
-            </nav>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow"><i></i> TRANSPORTATION · GIS · DATA</p>
+        <h1>Urban Mobility &amp;<br><span>Geospatial Data Analytics</span></h1>
+        <p class="lead">Exploring how transport networks, spatial data and analytical methods can make cities more accessible and connected.</p>
+        <p class="muted">M.Sc. Transportation Systems · TUM<br>B.Sc. City and Regional Planning · METU</p>
+        <div class="actions">
+          <a class="btn" href="#projects">Explore my work ↗</a>
+          <a class="btn secondary" href="munich.html">Munich thesis dashboard</a>
         </div>
-    </header>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 440 380" role="img" aria-label="Abstract transport network illustration">
+          <defs>
+            <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse">
+              <path d="M 29 0 L 0 0 0 29" fill="none" stroke="#dbe6e8" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="440" height="380" rx="12" fill="#f0f6f5"/>
+          <rect width="440" height="380" fill="url(#grid)"/>
+          <g fill="none" stroke="#a8c7c9" stroke-width="1.5">
+            <circle cx="230" cy="185" r="66"/>
+            <circle cx="230" cy="185" r="110"/>
+            <circle cx="230" cy="185" r="154" stroke-dasharray="5 7"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M48 318 L120 246 230 185 302 110 401 110" stroke="#117d80" stroke-width="7"/>
+            <path d="M51 74 L151 123 230 185 319 250 392 315" stroke="#183b58" stroke-width="5"/>
+            <path d="M230 30 L230 185 180 286 180 350" stroke="#6a9da5" stroke-width="4"/>
+          </g>
+          <g fill="white" stroke="#117d80" stroke-width="4">
+            <circle cx="120" cy="246" r="8"/>
+            <circle cx="302" cy="110" r="8"/>
+            <circle cx="230" cy="185" r="15"/>
+            <circle cx="401" cy="110" r="7"/>
+          </g>
+          <g fill="white" stroke="#183b58" stroke-width="3">
+            <circle cx="151" cy="123" r="7"/>
+            <circle cx="319" cy="250" r="7"/>
+            <circle cx="51" cy="74" r="7"/>
+          </g>
+        </svg>
+        <div class="art-caption">SPATIAL THINKING <span>Conceptual illustration</span></div>
+      </div>
+    </section>
 
-    <main>
+    <section class="strip">
+      <div class="wrap metrics">
+        <div><strong>102</strong><span>Mobility Points studied</span></div>
+        <div><strong>+219%</strong><span>30-min PT + bicycle gain</span></div>
+        <div><strong>+592%</strong><span>15-min bicycle access gain</span></div>
+        <div><strong>17×</strong><span>Max migrant equity gap</span></div>
+      </div>
+    </section>
 
-        <!-- Hero -->
-        <section class="hero" id="home">
-            <div class="container">
-
-                <p class="eyebrow">
-                    Urban Mobility & Geospatial Data Analytics
-                </p>
-
-                <h1>Atakan Oruc</h1>
-
-                <p class="hero-description">
-                    Exploring cities through spatial data,
-                    transportation systems and accessibility research.
-                </p>
-
-                <p class="subtitle">
-                    M.Sc. Transportation Systems |
-                    Technical University of Munich
-                </p>
-
-                <div class="buttons">
-                    <a href="#research" class="btn btn-primary">
-                        Explore My Research
-                    </a>
-
-                    <a href="#about" class="btn btn-outline">
-                        About Me
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about">
-            <div class="container">
-
-                <p class="eyebrow">Background</p>
-
-                <h2>About Me</h2>
-
-                <p class="section-description">
-                    I hold a Master's degree in Transportation
-                    Systems from the Technical University of
-                    Munich (TUM) and a Bachelor's degree in
-                    City and Regional Planning from Middle East
-                    Technical University (METU).
-                </p>
-
-                <p class="section-description">
-                    My academic background combines urban
-                    planning, transportation research and
-                    geospatial data analysis. I am particularly
-                    interested in understanding how mobility
-                    systems influence urban accessibility and
-                    how spatial data can support evidence-based
-                    planning decisions.
-                </p>
-
-                <p class="section-description">
-                    I aim to contribute to interdisciplinary
-                    research and data-driven approaches to
-                    sustainable urban development.
-                </p>
-
-            </div>
-        </section>
-
-        <!-- Research -->
-        <section id="research" class="section-alt">
-            <div class="container">
-
-                <p class="eyebrow">Academic Work</p>
-
-                <h2>Featured Research</h2>
-
-                <article class="research-card">
-
-                    <div class="card-content">
-
-                        <p class="meta">
-                            Master's Thesis | TUM | 2025
-                        </p>
-
-                        <h3>
-                            Evaluating the Intermodal Integration
-                            of Mobility Points and Public
-                            Transport in Munich
-                        </h3>
-
-                        <p>
-                            This research investigates the role
-                            of mobility points in improving
-                            multimodal accessibility and their
-                            integration with public transport
-                            in Munich.
-                        </p>
-
-                        <p>
-                            The study applies spatial analysis
-                            and multimodal routing methods to
-                            evaluate accessibility through
-                            walking, cycling and shared
-                            e-scooter mobility.
-                        </p>
-
-                        <div class="tags">
-                            <span class="tag">QGIS</span>
-                            <span class="tag">R</span>
-                            <span class="tag">r5r</span>
-                            <span class="tag">GTFS</span>
-                            <span class="tag">OpenStreetMap</span>
-                            <span class="tag">Spatial Analysis</span>
-                        </div>
-
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Expertise -->
-        <section id="interests">
-            <div class="container">
-
-                <p class="eyebrow">Areas of Interest</p>
-
-                <h2>Research & Expertise</h2>
-
-                <div class="interests-grid">
-
-                    <div class="interest-card">
-                        <h3>Geospatial Analysis</h3>
-                        <p>
-                            GIS, spatial data processing,
-                            mapping and spatial visualization.
-                        </p>
-                    </div>
-
-                    <div class="interest-card">
-                        <h3>Urban Mobility</h3>
-                        <p>
-                            Sustainable mobility, shared
-                            mobility and public transport
-                            integration.
-                        </p>
-                    </div>
-
-                    <div class="interest-card">
-                        <h3>Transport Accessibility</h3>
-                        <p>
-                            Multimodal routing, travel time
-                            analysis and accessibility
-                            assessment.
-                        </p>
-                    </div>
-
-                    <div class="interest-card">
-                        <h3>Data Analytics</h3>
-                        <p>
-                            Data processing, quantitative
-                            analysis and data visualization
-                            for urban research.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Contact -->
-    <footer id="contact">
-        <div class="container">
-
-            <h2>Let's Connect</h2>
-
-            <p>
-                Open to research opportunities,
-                academic collaboration and professional
-                opportunities in urban mobility and
-                geospatial analytics.
-            </p>
-
-            <a href="https://github.com/atakan-oruc">
-                GitHub
-            </a>
-
-            <p class="copyright">
-                &copy; 2026 Atakan Oruc.
-            </p>
-
+    <section class="wrap section" id="about">
+      <p class="eyebrow">01 / ABOUT</p>
+      <h2>At the intersection of cities, mobility and data.</h2>
+      <div class="two">
+        <p>I am an early-career transportation and spatial analytics professional with an interdisciplinary background in urban planning and transportation systems. My interests include public transport accessibility, GIS-based analysis, multimodal mobility and data-driven operations.</p>
+        <div class="education">
+          <strong>Technical University of Munich</strong>
+          <p>M.Sc. Transportation Systems · Sept 2025</p>
+          <strong>Middle East Technical University</strong>
+          <p>B.Sc. City and Regional Planning</p>
         </div>
-    </footer>
+      </div>
+    </section>
 
+    <section class="wrap section" id="projects">
+      <p class="eyebrow">02 / SELECTED WORK</p>
+      <h2>Research &amp; projects</h2>
+      <article class="feature">
+        <div class="feature-graphic">
+          <span>RESEARCH / MUNICH</span>
+          <strong>102</strong>
+          <span>MOBILITY POINTS</span>
+          <div class="mini-stat">918 isochrones · 22 districts · Zensus 2022</div>
+          <div class="mini-lines"></div>
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow">MASTER'S THESIS · TUM · SEPT 2025</p>
+          <h3>Evaluating the Intermodal Integration of Mobility Points and Public Transport in Munich</h3>
+          <p>Combining GTFS schedules, OpenStreetMap amenities, and Zensus 2022 demographics, this thesis finds +219.2% (30-min PT + bicycle) and +592.1% (15-min direct bicycle) accessibility gains — alongside up to 17× equity disparities between central and peripheral districts.</p>
+          <div class="tags">
+            <span>QGIS</span>
+            <span>R / r5r</span>
+            <span>GTFS</span>
+            <span>Public transport</span>
+            <span>Spatial equity</span>
+          </div>
+          <div class="actions" style="margin-top:18px">
+            <a class="btn" href="munich.html">View project &amp; dashboard ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section" id="analytics">
+      <p class="eyebrow">03 / DATA ANALYTICS</p>
+      <h2>Building an analytical portfolio</h2>
+      <div class="cards">
+        <article><span class="number">01</span><h3>SQL</h3><p>Relational data analysis and reproducible queries.</p><a href="analytics.html?project=sql">Project space →</a></article>
+        <article><span class="number">02</span><h3>Power BI</h3><p>Interactive reporting and business intelligence.</p><a href="analytics.html?project=powerbi">Project space →</a></article>
+        <article><span class="number">03</span><h3>Python</h3><p>Data processing and analytical workflows.</p><a href="analytics.html?project=python">Project space →</a></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="skills">
+      <p class="eyebrow">04 / TOOLKIT</p>
+      <h2>Technical skills &amp; interests</h2>
+      <div class="tags large">
+        <span>GIS</span><span>QGIS</span><span>ArcGIS Pro</span><span>R / r5r</span><span>SQL</span><span>Power BI</span><span>Python</span><span>Transportation analytics</span><span>Logistics analytics</span>
+      </div>
+    </section>
+
+    <section class="wrap section" id="cv">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">05 / RESUME</p>
+          <h2>Curriculum vitae</h2>
+          <p>CV download will be available once the document is added.</p>
+        </div>
+        <a class="btn" id="cv-link" href="assets/cv.pdf" hidden>Download CV ↓</a>
+        <button class="btn secondary" id="cv-pending" disabled>CV coming soon</button>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact">
+      <p class="eyebrow">06 / CONTACT</p>
+      <h2>Let's connect.</h2>
+      <p>Open to opportunities in transportation, geospatial analytics and data analytics in Germany and internationally.</p>
+      <div class="tags large"><span>LinkedIn · pending</span><a href="https://github.com/atakan-oruc" target="_blank" rel="noopener" style="background:var(--pale);border:1px solid var(--line);padding:10px 16px;border-radius:5px;font-size:15px;color:var(--navy);font-weight:600">GitHub ↗</a><span>Email · pending</span></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Atakan Oruc · Personal portfolio</span>
+    <span>Urban mobility &amp; spatial analytics</span>
+  </footer>
+  <script src="main.js"></script>
 </body>
 </html>
