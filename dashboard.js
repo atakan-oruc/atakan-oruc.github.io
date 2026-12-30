@@ -350,7 +350,7 @@ const EQUITY_RAMPS = {
   tot_entertainment_culture: ['#fde4fd', '#facefa', '#ee9eea', '#e66ee2', '#de3ad6'],
   age_leisure_under19: ['#fde4fd', '#facefa', '#ee9eea', '#e66ee2', '#de3ad6'],
   age_leisure_20_59: ['#fde4fd', '#facefa', '#ee9eea', '#e66ee2', '#de3ad6'],
-  tot_total: ['#e7f2f2', '#b9dedd', '#7cbfbf', '#147b7a', '#142e45']
+  tot_total: ['#fff0db', '#fdbe78', '#ef6c2c', '#9e1c26', '#460a14']
 };
 const DEFAULT_RAMP = EQUITY_RAMPS.tot_total;
 
