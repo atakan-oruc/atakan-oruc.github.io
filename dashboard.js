@@ -159,13 +159,16 @@ function render(fitToSelection = false) {
     }).addTo(polyLayer);
 
     const geoPts = L.geoJSON(visiblePoints, {
-      pointToLayer: (f, latlng) => L.circleMarker(latlng, {
-        radius: s.point === String(f.properties.point_id) ? 8 : 5.5,
-        color: '#fff',
-        weight: 2,
-        fillColor: s.point === String(f.properties.point_id) ? '#c26d1f' : '#142e45',
-        fillOpacity: 1
-      }),
+      pointToLayer: (f, latlng) => {
+        const isSel = s.point === String(f.properties.point_id);
+        return L.circleMarker(latlng, {
+          radius: isSel ? 6 : 3.5,
+          color: '#fff',
+          weight: isSel ? 1.5 : 1,
+          fillColor: isSel ? '#c26d1f' : '#142e45',
+          fillOpacity: 1
+        });
+      },
       onEachFeature: (f, l) => {
         l.bindPopup(buildPopup(f.properties));
         l.on('click', () => {
